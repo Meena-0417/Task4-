@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Project Implementation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #ffd166;
+            --danger: #ef476f;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--warning);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        section {
+            padding: 40px 0;
+            min-height: 100vh;
+            display: none;
+        }
+        
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .section-description {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* Portfolio Styles */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .profile-img img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bio {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .skill {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 10px 0;
+        }
+        
+        .tag {
+            background: var(--light);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* To-Do App Styles */
+        .todo-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .todo-input {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .todo-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+        }
+        
+        .todo-input button {
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .todo-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: var(--light);
+            border-radius: 5px;
+        }
+        
+        .todo-list {
+            list-style: none;
+        }
+        
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+        
+        .todo-item:hover {
+            background: var(--light);
+        }
+        
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+        
+        .todo-item.completed span {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .todo-actions button {
+            padding: 5px 10px;
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .complete-btn {
+            background: var(--success);
+        }
+        
+        .delete-btn {
+            background: var(--danger);
+        }
+        
+        /* Product Listing Styles */
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .filter-sort-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-sort-options select,
+        .filter-sort-options input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            min-width: 150px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        
+        .product-rating {
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--dark);
+            color: white;
+            margin-top: 40px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--warning);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .filter-sort-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .todo-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>DevProjects</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-section="portfolio">Portfolio</a></li>
+                <li><a href="#" data-section="todo">To-Do App</a></li>
+                <li><a href="#" data-section="products">Products</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="active">
+            <h2>My Portfolio</h2>
+            <p class="section-description">Welcome to my professional portfolio. Here you can learn more about me, explore my projects, and get in touch.</p>
+            
+            <div class="about-content">
+                <div class="profile-img">
+                    <div style="width:250px; height:250px; border-radius:50%; background:linear-gradient(135deg, var(--primary), var(--secondary)); display:flex; align-items:center; justify-content:center; color:white; font-size:4rem; font-weight:bold;">JD</div>
+                </div>
+                <div class="bio">
+                    <h3>About Me</h3>
+                    <p>Hello! I'm John Doe, a passionate front-end developer with expertise in HTML, CSS, and JavaScript. I love creating responsive, user-friendly web applications that provide great user experiences.</p>
+                    <p>With over 5 years of experience in web development, I've worked on various projects ranging from small business websites to complex web applications. I'm always eager to learn new technologies and take on challenging projects.</p>
+                    
+                    <div class="skills">
+                        <span class="skill">HTML5</span>
+                        <span class="skill">CSS3</span>
+                        <span class="skill">JavaScript</span>
+                        <span class="skill">React</span>
+                        <span class="skill">Responsive Design</span>
+                        <span class="skill">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>My Projects</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">E-Commerce Website</div>
+                    <div class="project-info">
+                        <h4>E-Commerce Platform</h4>
+                        <p>A fully responsive e-commerce website with product filtering, cart functionality, and checkout process.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">React</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">Weather App</div>
+                    <div class="project-info">
+                        <h4>Weather Application</h4>
+                        <p>A weather application that displays current weather and forecast using a weather API with location detection.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">API</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">Task Manager</div>
+                    <div class="project-info">
+                        <h4>Task Management App</h4>
+                        <p>A task management application with drag-and-drop functionality, categories, and progress tracking.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">LocalStorage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Contact Me</h3>
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Your Email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Your Message"></textarea>
+                </div>
+                
+                <button type="submit">Send Message</button>
+            </div>
+        </section>
+
+        <!-- To-Do App Section -->
+        <section id="todo">
+            <h2>To-Do List App</h2>
+            <p class="section-description">A simple but powerful to-do application with local storage persistence. Add, complete, and remove tasks.</p>
+            
+            <div class="todo-container">
+                <div class="todo-input">
+                    <input type="text" id="todoInput" placeholder="Add a new task...">
+                    <button id="addTodo"><i class="fas fa-plus"></i> Add</button>
+                </div>
+                
+                <div class="todo-stats">
+                    <span>Total Tasks: <span id="totalTasks">0</span></span>
+                    <span>Completed: <span id="completedTasks">0</span></span>
+                </div>
+                
+                <ul class="todo-list" id="todoList">
+                    <!-- To-do items will be added here dynamically -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Product Listing Section -->
+        <section id="products">
+            <h2>Product Listing</h2>
+            <p class="section-description">Browse our product catalog. Filter by category or price, and sort by different criteria.</p>
+            
+            <div class="products-container">
+                <div class="filter-sort-options">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="books">Books</option>
+                    </select>
+                    
+                    <select id="priceFilter">
+                        <option value="all">Any Price</option>
+                        <option value="0-25">$0 - $25</option>
+                        <option value="25-50">$25 - $50</option>
+                        <option value="50-100">$50 - $100</option>
+                        <option value="100+">$100+</option>
+                    </select>
+                    
+                    <select id="sortOption">
+                        <option value="default">Default Sorting</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Product cards will be added here dynamically -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-codepen"></i></a>
+        </div>
+        <p>&copy; 2023 Full Project Implementation. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetSection = this.getAttribute('data-section');
+                
+                // Update active link
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Hide all sections
+                document.querySelectorAll('section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show target section
+                document.getElementById(targetSection).classList.add('active');
+            });
+        });
+
+        // To-Do App functionality
+        const todoInput = document.getElementById('todoInput');
+        const addTodoBtn = document.getElementById('addTodo');
+        const todoList = document.getElementById('todoList');
+        const totalTasksEl = document.getElementById('totalTasks');
+        const completedTasksEl = document.getElementById('completedTasks');
+        
+        // Load todos from localStorage
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        
+        function updateStats() {
+            totalTasksEl.textContent = todos.length;
+            completedTasksEl.textContent = todos.filter(todo => todo.completed).length;
+        }
+        
+        function renderTodos() {
+            todoList.innerHTML = '';
+            
+            if (todos.length === 0) {
+                todoList.innerHTML = '<p style="text-align: center; color: #888; padding: 20px;">No tasks yet. Add a task to get started!</p>';
+                updateStats();
+                return;
+            }
+            
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = 'todo-item';
+                if (todo.completed) {
+                    li.classList.add('completed');
+                }
+                
+                li.innerHTML = `
+                    <span>${todo.text}</span>
+                    <div class="todo-actions">
+                        <button class="complete-btn">${todo.completed ? '<i class="fas fa-undo"></i>' : '<i class="fas fa-check"></i>'}</button>
+                        <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                
+                li.querySelector('.complete-btn').addEventListener('click', () => {
+                    toggleComplete(index);
+                });
+                
+                li.querySelector('.delete-btn').addEventListener('click', () => {
+                    deleteTodo(index);
+                });
+                
+                todoList.appendChild(li);
+            });
+            
+            // Save to localStorage
+            localStorage.setItem('todos', JSON.stringify(todos));
+            updateStats();
+        }
+        
+        function addTodo() {
+            const text = todoInput.value.trim();
+            if (text) {
+                todos.push({ text, completed: false });
+                todoInput.value = '';
+                renderTodos();
+            }
+        }
+        
+        function toggleComplete(index) {
+            todos[index].completed = !todos[index].completed;
+            renderTodos();
+        }
+        
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            renderTodos();
+        }
+        
+        addTodoBtn.addEventListener('click', addTodo);
+        todoInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTodo();
+            }
+        });
+        
+        // Initial render
+        renderTodos();
+
+        // Product Listing functionality
+        const productsGrid = document.getElementById('productsGrid');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const priceFilter = document.getElementById('priceFilter');
+        const sortOption = document.getElementById('sortOption');
+        
+        // Sample product data
+        const products = [
+            { id: 1, name: 'Wireless Headphones', category: 'electronics', price: 79.99, rating: 4.5 },
+            { id: 2, name: 'Smartphone', category: 'electronics', price: 599.99, rating: 4.8 },
+            { id: 3, name: 'Cotton T-Shirt', category: 'clothing', price: 19.99, rating: 4.2 },
+            { id: 4, name: 'Jeans', category: 'clothing', price: 49.99, rating: 4.3 },
+            { id: 5, name: 'Programming Book', category: 'books', price: 29.99, rating: 4.7 },
+            { id: 6, name: 'Science Fiction Novel', category: 'books', price: 14.99, rating: 4.6 },
+            { id: 7, name: 'Laptop', category: 'electronics', price: 999.99, rating: 4.9 },
+            { id: 8, name: 'Winter Jacket', category: 'clothing', price: 89.99, rating: 4.4 },
+            { id: 9, name: 'Tablet', category: 'electronics', price: 299.99, rating: 4.5 },
+            { id: 10, name: 'Running Shoes', category: 'clothing', price: 79.99, rating: 4.7 },
+            { id: 11, name: 'Cookbook', category: 'books', price: 24.99, rating: 4.1 },
+            { id: 12, name: 'Smart Watch', category: 'electronics', price: 199.99, rating: 4.6 }
+        ];
+        
+        function renderProducts() {
+            const categoryValue = categoryFilter.value;
+            const priceValue = priceFilter.value;
+            const sortValue = sortOption.value;
+            
+            // Filter products
+            let filteredProducts = products.filter(product => {
+                if (categoryValue !== 'all' && product.category !== categoryValue) {
+                    return false;
+                }
+                
+                if (priceValue !== 'all') {
+                    if (priceValue === '0-25' && (product.price < 0 || product.price > 25)) {
+                        return false;
+                    } else if (priceValue === '25-50' && (product.price < 25 || product.price > 50)) {
+                        return false;
+                    } else if (priceValue === '50-100' && (product.price < 50 || product.price > 100)) {
+                        return false;
+                    } else if (priceValue === '100+' && product.price < 100) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            // Sort products
+            if (sortValue === 'price-asc') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortValue === 'price-desc') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sortValue === 'rating') {
+                filteredProducts.sort((a, b) => b.rating - a.rating);
+            }
+            
+            // Render products
+            productsGrid.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 40px; color: #888;">No products match your filters. Try adjusting your criteria.</p>';
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Generate star rating
+                const fullStars = Math.floor(product.rating);
+                const halfStar = product.rating % 1 >= 0.5;
+                const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+                
+                let stars = '';
+                for (let i = 0; i < fullStars; i++) stars += '<i class="fas fa-star"></i>';
+                if (halfStar) stars += '<i class="fas fa-star-half-alt"></i>';
+                for (let i = 0; i < emptyStars; i++) stars += '<i class="far fa-star"></i>';
+                
+                productCard.innerHTML = `
+                    <div class="product-img">${product.name}</div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <div class="product-rating">${stars} ${product.rating}</div>
+                        <button>Add to Cart</button>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+        }
+        
+        categoryFilter.addEventListener('change', renderProducts);
+        priceFilter.addEventListener('change', renderProducts);
+        sortOption.addEventListener('change', renderProducts);
+        
+        // Initial render
+        renderProducts();
+    </script>
+</body>
+</html>
